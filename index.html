@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Fisika Lengkap</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>⚡ Kalkulator Fisika Lengkap</h1>
+            <button id="themeToggle" class="theme-toggle">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </header>
+
+        <!-- Navigation Menu -->
+        <nav class="nav-menu">
+            <button class="nav-btn active" data-category="gerak">Gerak Lurus</button>
+            <button class="nav-btn" data-category="gaya">Gaya & Energi</button>
+            <button class="nav-btn" data-category="daya">Daya</button>
+            <button class="nav-btn" data-category="listrik">Listrik</button>
+            <button class="nav-btn" data-category="gelombang">Gelombang</button>
+            <button class="nav-btn" data-category="termo">Termodinamika</button>
+        </nav>
+
+        <!-- Gerak Lurus Section -->
+        <section id="gerak" class="calc-section active">
+            <div class="calc-card">
+                <h2>Gerak Lurus</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>v = s / t (Kecepatan)</p>
+                    <p>s = v × t (Jarak)</p>
+                    <p>a = Δv / t (Percepatan)</p>
+                </div>
+                
+                <div class="input-group">
+                    <label>Pilih Perhitungan:</label>
+                    <select id="gerakType" class="input-field">
+                        <option value="kecepatan">Hitung Kecepatan (v)</option>
+                        <option value="jarak">Hitung Jarak (s)</option>
+                        <option value="waktu">Hitung Waktu (t)</option>
+                        <option value="percepatan">Hitung Percepatan (a)</option>
+                    </select>
+                </div>
+
+                <div id="gerakInputs">
+                    <div class="input-group">
+                        <label>Jarak (m):</label>
+                        <input type="number" id="gerakS" class="input-field" placeholder="Masukkan jarak">
+                    </div>
+                    <div class="input-group">
+                        <label>Waktu (s):</label>
+                        <input type="number" id="gerakT" class="input-field" placeholder="Masukkan waktu">
+                    </div>
+                </div>
+
+                <button class="calc-btn" onclick="hitungGerak()">Hitung</button>
+                
+                <div id="gerakResult" class="result-card"></div>
+                
+                <div class="chart-container">
+                    <canvas id="chartGerak"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gaya & Energi Section -->
+        <section id="gaya" class="calc-section">
+            <div class="calc-card">
+                <h2>Gaya & Energi</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>F = m × a (Gaya)</p>
+                    <p>Ek = ½ × m × v² (Energi Kinetik)</p>
+                    <p>Ep = m × g × h (Energi Potensial)</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Pilih Perhitungan:</label>
+                    <select id="gayaType" class="input-field">
+                        <option value="gaya">Hitung Gaya (F)</option>
+                        <option value="kinetik">Hitung Energi Kinetik (Ek)</option>
+                        <option value="potensial">Hitung Energi Potensial (Ep)</option>
+                        <option value="perbandingan">Perbandingan Ek & Ep</option>
+                    </select>
+                </div>
+
+                <div id="gayaInputs">
+                    <div class="input-group">
+                        <label>Massa (kg):</label>
+                        <input type="number" id="gayaM" class="input-field" placeholder="Masukkan massa">
+                    </div>
+                    <div class="input-group">
+                        <label>Percepatan (m/s²):</label>
+                        <input type="number" id="gayaA" class="input-field" placeholder="Masukkan percepatan">
+                    </div>
+                </div>
+
+                <button class="calc-btn" onclick="hitungGaya()">Hitung</button>
+                
+                <div id="gayaResult" class="result-card"></div>
+                
+                <div class="chart-container">
+                    <canvas id="chartGaya"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daya Section -->
+        <section id="daya" class="calc-section">
+            <div class="calc-card">
+                <h2>Daya</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>P = W / t (Daya)</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Usaha (J):</label>
+                    <input type="number" id="dayaW" class="input-field" placeholder="Masukkan usaha">
+                </div>
+                <div class="input-group">
+                    <label>Waktu (s):</label>
+                    <input type="number" id="dayaT" class="input-field" placeholder="Masukkan waktu">
+                </div>
+
+                <button class="calc-btn" onclick="hitungDaya()">Hitung</button>
+                
+                <div id="dayaResult" class="result-card"></div>
+            </div>
+        </section>
+
+        <!-- Listrik Section -->
+        <section id="listrik" class="calc-section">
+            <div class="calc-card">
+                <h2>Listrik</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>V = I × R (Hukum Ohm)</p>
+                    <p>P = V × I (Daya Listrik)</p>
+                    <p>W = P × t (Energi Listrik)</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Pilih Perhitungan:</label>
+                    <select id="listrikType" class="input-field">
+                        <option value="tegangan">Hitung Tegangan (V)</option>
+                        <option value="arus">Hitung Arus (I)</option>
+                        <option value="hambatan">Hitung Hambatan (R)</option>
+                        <option value="dayaListrik">Hitung Daya Listrik (P)</option>
+                        <option value="energiListrik">Hitung Energi Listrik (W)</option>
+                    </select>
+                </div>
+
+                <div id="listrikInputs">
+                    <div class="input-group">
+                        <label>Arus (A):</label>
+                        <input type="number" id="listrikI" class="input-field" placeholder="Masukkan arus">
+                    </div>
+                    <div class="input-group">
+                        <label>Hambatan (Ω):</label>
+                        <input type="number" id="listrikR" class="input-field" placeholder="Masukkan hambatan">
+                    </div>
+                </div>
+
+                <button class="calc-btn" onclick="hitungListrik()">Hitung</button>
+                
+                <div id="listrikResult" class="result-card"></div>
+            </div>
+        </section>
+
+        <!-- Gelombang Section -->
+        <section id="gelombang" class="calc-section">
+            <div class="calc-card">
+                <h2>Gelombang</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>v = λ × f (Cepat Rambat Gelombang)</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Pilih Perhitungan:</label>
+                    <select id="gelombangType" class="input-field">
+                        <option value="cepat">Hitung Cepat Rambat (v)</option>
+                        <option value="panjang">Hitung Panjang Gelombang (λ)</option>
+                        <option value="frekuensi">Hitung Frekuensi (f)</option>
+                    </select>
+                </div>
+
+                <div id="gelombangInputs">
+                    <div class="input-group">
+                        <label>Panjang Gelombang λ (m):</label>
+                        <input type="number" id="gelombangL" class="input-field" placeholder="Masukkan panjang gelombang">
+                    </div>
+                    <div class="input-group">
+                        <label>Frekuensi (Hz):</label>
+                        <input type="number" id="gelombangF" class="input-field" placeholder="Masukkan frekuensi">
+                    </div>
+                </div>
+
+                <button class="calc-btn" onclick="hitungGelombang()">Hitung</button>
+                
+                <div id="gelombangResult" class="result-card"></div>
+                
+                <div class="chart-container">
+                    <canvas id="chartGelombang"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Termodinamika Section -->
+        <section id="termo" class="calc-section">
+            <div class="calc-card">
+                <h2>Termodinamika</h2>
+                <div class="formula-display">
+                    <p><strong>Rumus:</strong></p>
+                    <p>Q = m × c × ΔT (Kalor)</p>
+                </div>
+
+                <div class="input-group">
+                    <label>Massa (kg):</label>
+                    <input type="number" id="termoM" class="input-field" placeholder="Masukkan massa">
+                </div>
+                <div class="input-group">
+                    <label>Kalor Jenis (J/kg°C):</label>
+                    <input type="number" id="termoC" class="input-field" placeholder="Masukkan kalor jenis">
+                </div>
+                <div class="input-group">
+                    <label>Perubahan Suhu ΔT (°C):</label>
+                    <input type="number" id="termoDT" class="input-field" placeholder="Masukkan perubahan suhu">
+                </div>
+
+                <button class="calc-btn" onclick="hitungTermo()">Hitung</button>
+                
+                <div id="termoResult" class="result-card"></div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2025 Kalkulator Fisika Lengkap - Dibuat dengan ❤️</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
